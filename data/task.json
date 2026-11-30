@@ -1,0 +1,79 @@
+[
+    {
+        "id": "e1eb07b0-0673-4320-a424-8fc8b58957f5",
+        "user_email": "aayanah15@gmail.com",
+        "title": "Study",
+        "description": "",
+        "subject_id": "dff52a3c-5903-4c2f-a06e-ea1b2a851bd0",
+        "due_date": "2026-11-29",
+        "priority": "Low",
+        "completed": true,
+        "created_at": "2026-11-21 20:03:56"
+    },
+    {
+        "id": "3540e953-b9a9-4d1b-ac32-9cd0879e0de7",
+        "user_email": "aayanah15@gmail.com",
+        "title": "Study",
+        "description": "",
+        "subject_id": "668f3bc6-0a90-4b26-8c3f-a4c316d6dfdb",
+        "due_date": "2026-11-22",
+        "priority": "High",
+        "completed": true,
+        "created_at": "2026-11-21 20:04:10"
+    },
+    {
+        "id": "ea553fef-f32b-4d1d-b2af-86ac14805481",
+        "user_email": "aayanah15@gmail.com",
+        "title": "Study",
+        "description": "",
+        "subject_id": "6bf50585-6e43-42e4-a7e3-7cc9472f6acb",
+        "due_date": "2026-11-22",
+        "priority": "High",
+        "completed": true,
+        "created_at": "2026-11-21 20:04:36"
+    },
+    {
+        "id": "88ac1083-7aca-4255-a5a7-415be5911454",
+        "user_email": "aayanah15@gmail.com",
+        "title": "ilifad",
+        "description": "",
+        "subject_id": "668f3bc6-0a90-4b26-8c3f-a4c316d6dfdb",
+        "due_date": "2026-11-27",
+        "priority": "Medium",
+        "completed": false,
+        "created_at": "2026-11-27 18:56:53"
+    },
+    {
+        "id": "f37c61d9-fe2b-4208-9aa2-35734f002b27",
+        "user_email": "aayanah15@gmail.com",
+        "title": "ss",
+        "description": "",
+        "subject_id": "668f3bc6-0a90-4b26-8c3f-a4c316d6dfdb",
+        "due_date": "2026-11-27",
+        "priority": "Medium",
+        "completed": true,
+        "created_at": "2026-11-27 18:56:58"
+    },
+    {
+        "id": "29f1603d-1c5c-4da8-9ee0-de19c470f8b9",
+        "user_email": "aayanah15@gmail.com",
+        "title": "ss",
+        "description": "",
+        "subject_id": "668f3bc6-0a90-4b26-8c3f-a4c316d6dfdb",
+        "due_date": "2026-11-27",
+        "priority": "Medium",
+        "completed": true,
+        "created_at": "2026-11-27 18:57:02"
+    },
+    {
+        "id": "c8cdd5b5-2ab7-42ff-8f1e-0e0169f207a6",
+        "user_email": "aayanah15@gmail.com",
+        "title": "nfkl",
+        "description": "",
+        "subject_id": "668f3bc6-0a90-4b26-8c3f-a4c316d6dfdb",
+        "due_date": "2026-11-27",
+        "priority": "Medium",
+        "completed": true,
+        "created_at": "2026-11-27 18:57:06"
+    }
+]

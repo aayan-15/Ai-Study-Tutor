@@ -1,8 +1,7 @@
 from datetime import datetime, timedelta
 import tkinter.font as tkfont
-
 import customtkinter as ctk
-
+from Gui.notes import NotesFrame
 from Core.task_manager import TaskManager
 from Core.subject_manager import SubjectManager
 from Core.activity import ActivityManager
@@ -158,6 +157,7 @@ class DashboardFrame(ctk.CTkFrame):
             ),
             "Progress": lambda: ProgressFrame(self.content, self.user),
             "Study Planner": lambda: PlannerFrame(self.content, self.user),
+            "Notes": lambda: NotesFrame(self.content, self.user),
             "PDF Assistant": lambda: PDFAssistantFrame(self.content, self.user),
             "Quizzes": lambda: QuizFrame(self.content, self.user),
         }

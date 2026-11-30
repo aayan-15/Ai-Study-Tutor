@@ -1,6 +1,6 @@
 import re
 import threading
-
+from Gui.save_note_dialog import SaveToNoteDialog
 import customtkinter as ctk
 
 from Core.gemini_service import GeminiService
@@ -98,9 +98,10 @@ class AITutorFrame(ctk.CTkFrame):
         if abs(self.chat_frame.cget("height") - height) > 4:
             self.chat_frame.configure(height=height)
 
-    def add_message(self, sender, message):
+    def add_message(self, sender, message, question=None):
         """Your messages sit right in a grey bubble, the tutor's read as
-        plain text on the page, like notes."""
+        plain text on the page, like notes. Pass `question` to give a
+        tutor reply a Save to Notes button."""
         is_user = sender == "user"
 
         row = ctk.CTkFrame(self.chat_frame, fg_color="transparent")
@@ -118,8 +119,35 @@ class AITutorFrame(ctk.CTkFrame):
                     wraplength=WRAP, height=0).pack(anchor="w",
                                                     pady=(4, 0))
 
+            if question:
+                self._add_save_button(row, question, message)
         self._scroll_to_end()
         return row
+
+    def _add_save_button(self, row, question, answer):
+        button = t.secondary_button(
+            row, "Save to Notes",
+            lambda: self.save_to_notes(button, question, answer)
+        )
+        button.configure(width=112, height=28)
+        button.pack(anchor="w", pady=(8, 0))
+
+    def save_to_notes(self, button, question, answer):
+        title = " ".join(question.split())
+        if len(title) > 60:
+            title = title[:59] + "…"
+
+        def mark_saved(message):
+            if button.winfo_exists():
+                button.configure(text="Saved", state="disabled")
+
+        SaveToNoteDialog(
+            self,
+            self.user["email"],
+            title=title,
+            content=clean_markdown(answer),
+            on_saved=mark_saved
+        )
 
     def _scroll_to_end(self):
         self.chat_frame.update_idletasks()
@@ -226,7 +254,7 @@ class AITutorFrame(ctk.CTkFrame):
         self.conversation_history.append(
             {"role": "assistant", "content": response})
 
-        self.add_message("ai", response)
+        self.add_message("ai", response, question=user_message)
 
         self.is_generating = False
         t.set_primary_enabled(self.send_button, True)

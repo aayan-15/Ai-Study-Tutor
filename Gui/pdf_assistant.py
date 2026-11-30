@@ -7,6 +7,8 @@ import customtkinter as ctk
 from Core.pdf_processor import PDFProcessor
 from Core.gemini_service import GeminiService
 from Gui import theme as t
+from Gui.save_note_dialog import SaveToNoteDialog
+from Gui.ai_tutor import clean_markdown
 
 
 # (button label, result heading, prompt sent with the PDF)
@@ -35,6 +37,10 @@ class PDFAssistantFrame(ctk.CTkFrame):
         self.pdf_text = ""
         self.pdf_path = ""
         self.is_generating = False
+
+        # Latest answer shown in the result card, used by Save to Notes
+        self.last_result = None      # (heading, text)
+        self.result_saved = False
 
         # Conversation memory for PDF questions
         self.pdf_conversation_history = []
@@ -140,6 +146,11 @@ class PDFAssistantFrame(ctk.CTkFrame):
         self.result_title = t.label(header, "Results", "heading")
         self.result_title.pack(side="left")
 
+        self.save_button = t.secondary_button(
+            header, "Save to Notes", self.save_to_notes)
+        self.save_button.configure(width=112, height=30)
+        self.save_button.pack(side="right", padx=(12, 0))
+
         self.result_status = t.label(header, "", "meta", t.MUTED)
         self.result_status.pack(side="right")
 
@@ -198,6 +209,8 @@ class PDFAssistantFrame(ctk.CTkFrame):
 
         # Clear conversation whenever the PDF changes
         self.pdf_conversation_history = []
+        self.last_result = None
+        self.result_saved = False
 
         if not text:
             self.pdf_text = ""
@@ -252,6 +265,8 @@ class PDFAssistantFrame(ctk.CTkFrame):
         if not self.winfo_exists():
             return
 
+        self.last_result = (title, result)
+        self.result_saved = False
         self.set_busy(False)
         self.show_result(result, title=title)
 
@@ -326,8 +341,34 @@ IMPORTANT INSTRUCTIONS:
         # Keep only the latest 6 exchanges
         self.pdf_conversation_history = self.pdf_conversation_history[-6:]
 
+        self.last_result = (question, result)
+        self.result_saved = False
         self.set_busy(False)
         self.show_result(result, title=question)
+
+    # Save to notes
+
+    def save_to_notes(self):
+        if not self.last_result:
+            return
+
+        heading, text = self.last_result
+        name = os.path.splitext(os.path.basename(self.pdf_path))[0]
+        title = f"{heading} - {name}" if name else heading
+
+        SaveToNoteDialog(
+            self,
+            self.user["email"],
+            title=title[:80],
+            content=clean_markdown(text),
+            on_saved=self._mark_saved
+        )
+
+    def _mark_saved(self, message):
+        if not self.winfo_exists():
+            return
+        self.result_saved = True
+        self.update_controls()
 
     # State and display
 
@@ -351,9 +392,19 @@ IMPORTANT INSTRUCTIONS:
                       text_color="#FFFFFF", border_width=0))
         self.upload_button.configure(**style)
 
+        can_save = (self.last_result is not None
+                    and not self.is_generating
+                    and not self.result_saved)
+        self.save_button.configure(
+            state="normal" if can_save else "disabled",
+            text="Saved" if self.result_saved else "Save to Notes"
+        )
+
     def set_busy(self, busy, title=None):
         self.is_generating = busy
         if busy:
+            self.last_result = None
+            self.result_saved = False
             self.result_title.configure(text=self._short(title))
             self.result_status.configure(text="Working on it")
             self.show_result("", title=title)

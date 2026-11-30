@@ -11,6 +11,7 @@ PAGES = [
     ("Dashboard", "Dashboard"),
     ("My Subjects", "Subjects"),
     ("Study Planner", "Study planner"),
+    ("Notes", "Notes"),
     ("AI Tutor", "AI tutor"),
     ("PDF Assistant", "PDF assistant"),
     ("Quizzes", "Quizzes"),
