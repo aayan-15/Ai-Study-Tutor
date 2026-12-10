@@ -22,5 +22,53 @@
         "image_path": "",
         "created_at": "2026-11-30 19:26:54",
         "updated_at": "2026-11-30 19:26:54"
+    },
+    {
+        "id": "5ad9c7f8-eaab-4901-8e4e-d87c3e3b7757",
+        "user_email": "aayanah15@gmail.com",
+        "type": "text",
+        "subject_id": "6bf50585-6e43-42e4-a7e3-7cc9472f6acb",
+        "topic_id": "a95ddc50-a15f-4632-9494-6c01930b5d22",
+        "title": "Explain derivation",
+        "content": "What a derivation is  \n• In calculus, a *derivative* measures how a quantity changes as its input changes.  \n• Think of a curve y = f(x). The derivative at a point x₀ tells the slope of the tangent line to the curve at that point.\n\nBasic idea  \n1. Pick two nearby points on the curve: (x₀, f(x₀)) and (x₀ + h, f(x₀ + h)).  \n2. Compute the average rate of change (the secant slope):  \n   (f(x₀ + h) − f(x₀)) / h.  \n3. Let the distance h become very small. The limit, if it exists, is the derivative:  \n   f ′(x₀) = lim₍h→0₎ [ f(x₀ + h) − f(x₀) ] / h.\n\nWhy the limit matters  \n• As h → 0, the secant line approaches the tangent line.  \n• The limit captures the instantaneous rate of change, not just an average over an interval.\n\nCommon notation  \n• f ′(x) or dy/dx or d/dx f(x).  \n• All mean “the derivative of f with respect to x”.\n\nSimple example  \nFor f(x) = x²:  \n• f(x₀ + h) = (x₀ + h)² = x₀² + 2x₀h + h².  \n• Difference quotient: (x₀² + 2x₀h + h² − x₀²)/h = 2x₀ + h.  \n• Take the limit as h→0: f ′(x₀) = 2x₀.  \nSo the slope at any point x is 2x.\n\nKey take‑away  \nA derivative is the limit of the average change as the interval shrinks to zero, giving the exact instantaneous rate of change or slope of the curve at a point.",
+        "image_path": "",
+        "created_at": "2026-12-08 08:03:44",
+        "updated_at": "2026-12-08 08:03:44"
+    },
+    {
+        "id": "2895750b-73ae-4345-bbff-e8431f91997d",
+        "user_email": "aayanah15@gmail.com",
+        "type": "text",
+        "subject_id": "6bf50585-6e43-42e4-a7e3-7cc9472f6acb",
+        "topic_id": "c0e6fc53-e26a-4770-a76b-9f83f8a959ca",
+        "title": "Limits",
+        "content": "avjsdfasd",
+        "image_path": "",
+        "created_at": "2026-12-08 10:06:55",
+        "updated_at": "2026-12-08 10:06:55"
+    },
+    {
+        "id": "021d0005-2bdf-470f-8799-339e6887c0d7",
+        "user_email": "aayanah15@gmail.com",
+        "type": "text",
+        "subject_id": "6bf50585-6e43-42e4-a7e3-7cc9472f6acb",
+        "topic_id": "a95ddc50-a15f-4632-9494-6c01930b5d22",
+        "title": "define calculus",
+        "content": "Calculus is a branch of mathematics that studies how things change and how to measure those changes. It has two main parts:\n\n• Differential calculus – focuses on rates of change. It introduces the derivative, which tells you the instantaneous slope of a curve or how quickly a quantity is varying at a specific point.\n• Integral calculus – deals with accumulation of quantities. It introduces the integral, which measures the total area under a curve or the accumulated sum of tiny pieces.\n\nTogether, these tools let us solve problems involving motion, growth, optimization, and many physical phenomena by turning complex, continuous changes into manageable calculations.",
+        "image_path": "",
+        "created_at": "2026-12-08 10:42:16",
+        "updated_at": "2026-12-08 10:42:16"
+    },
+    {
+        "id": "4cca8044-800e-4a66-84f3-ae73e060fca1",
+        "user_email": "aayanah15@gmail.com",
+        "type": "text",
+        "subject_id": "dff52a3c-5903-4c2f-a06e-ea1b2a851bd0",
+        "topic_id": "fa413e49-944e-451f-b69b-0a058cc68917",
+        "title": "program",
+        "content": "Here’s a tiny, beginner‑friendly program in Python that asks for your name and then greets you.\n\n``python\nSimple greeting program\n\ndef main():\n    Ask the user for their name\n    name = input(\"What is your name? \")\n\n    Create a greeting message\n    greeting = f\"Hello, {name}! Nice to meet you.\"\n\n    Show the greeting\n    print(greeting)\n\nRun the program\nif __name__ == \"__main__\":\n    main()\n`\n\nHow it works  \n• input() pauses the program and waits for you to type something, then returns that text as a string.  \n• f\"Hello, {name}!\" is an f‑string; it inserts the value of name into the message.  \n• print() displays the final greeting on the screen.  \n\nTo try it, copy the code into a file named greet.py and run python greet.py` from a terminal. The program will prompt you, you type your name, and it will respond with a personalized greeting. This pattern—getting input, processing it, and printing output—is the foundation of many simple programs.",
+        "image_path": "",
+        "created_at": "2026-12-08 10:45:46",
+        "updated_at": "2026-12-08 10:45:46"
     }
 ]

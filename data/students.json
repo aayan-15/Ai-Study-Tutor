@@ -10,5 +10,11 @@
         "username": "Aayan167",
         "password": "b82200a65a5c09c07ce23a6672d306295825d226b96bb82b178eb1d0fbb013b6",
         "role": "student"
+    },
+    {
+        "email": "asif@gmail.com",
+        "username": "Asif123",
+        "password": "c41b82af2635e2c68fa0245f91e21a76e9fc3abe8a318289db566d362f9fceec",
+        "role": "student"
     }
 ]

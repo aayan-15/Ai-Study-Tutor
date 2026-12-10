@@ -1,6 +1,4 @@
 
-# AI Study Platform - Python Dependencies
-
 # GUI Framework
 customtkinter
 
@@ -11,7 +9,6 @@ pypdf
 matplotlib
 
 # AI Integration
-openai
 Grok
 
 # Environment Configuration
